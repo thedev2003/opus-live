@@ -1,5 +1,8 @@
-# backend/app/main.py
+from collections.abc import AsyncGenerator              
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+from app.core.db import create_db_and_tables
 
 from app.routers import health
 
@@ -12,9 +15,27 @@ from app.routers import health
 
 API_V1_PREFIX = "/api/v1"
 
+# Without the decorator, async def plus yield produces an ASYNC GENERATOR, not the ASYNC CONTEXT MANAGER that FastAPI expects.
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
+	"""Lifespan context manager for FastAPI app."""
+	print("Starting up...")
+	create_db_and_tables()
+	print("API is ready!")
+
+	try:
+		yield
+
+	finally:
+		print("Shutting down...")
+
+
 app = FastAPI(
     title="OpusLive API",
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 # register_exception_handlers(app)                          # Chunk 3

@@ -8,11 +8,14 @@ from sqlmodel import select, Session, create_engine, SQLModel
 from app.core.config import settings
 
 engine = create_engine(
-    settings.active_database_url,
+    settings.database_url,
     pool_pre_ping=True,
     pool_size=5,
     max_overflow=5,
 )
+
+# A func with "yield" is a generator func.
+# Such func returns a generator object.
 
 
 def get_session() -> Generator[Session, None, None]:
