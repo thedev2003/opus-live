@@ -1,0 +1,33 @@
+# User roles (Section 2.1)
+ROLE_CUSTOMER = "customer"
+ROLE_ADMIN = "admin"
+
+# Event categories & statuses (Section 3.2)
+EVENT_CATEGORIES = ("concert", "theatre", "sports", "comedy", "workshop")
+EVENT_DRAFT = "DRAFT"
+EVENT_PUBLISHED = "PUBLISHED"
+
+# Seat statuses (Section 4.1)
+SEAT_AVAILABLE = "AVAILABLE"
+SEAT_HELD = "HELD"
+SEAT_BOOKED = "BOOKED"
+
+# Booking statuses (Section 4.1)
+BOOKING_PENDING = "PENDING"
+BOOKING_CONFIRMED = "CONFIRMED"
+BOOKING_EXPIRED = "EXPIRED"
+BOOKING_CANCELLED = "CANCELLED"
+
+# Payment statuses (Section 4.1)
+PAYMENT_SUCCEEDED = "SUCCEEDED"
+PAYMENT_FAILED = "FAILED"
+PAYMENT_REFUNDED = "REFUNDED"
+
+# Hard domain limits (Section 2.2)
+MAX_SEATS_PER_BOOKING = 6
+MAX_ROWS_PER_EVENT = 26
+MAX_SEATS_PER_ROW = 40
+MAX_SEATS_PER_EVENT = 600
+MAX_SECTIONS_PER_EVENT = 6
+DEFAULT_PAGE_SIZE = 12
+MAX_PAGE_SIZE = 50
