@@ -2,12 +2,10 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+
 from app.core.db import create_db_and_tables
-
 from app.routers import health
-
-# Future chunks plug in right here:
-# from app.core.errors import register_exception_handlers   # Chunk 3
+from app.core.errors import register_exception_handlers   	# Chunk 3
 # from app.routers import auth                              # Chunk 4
 # from app.routers import admin                             # Chunk 5
 # from app.routers import events                            # Chunk 6
@@ -15,9 +13,8 @@ from app.routers import health
 
 API_V1_PREFIX = "/api/v1"
 
-# Without the decorator, async def plus yield produces an ASYNC GENERATOR, not the ASYNC CONTEXT MANAGER that FastAPI expects.
-
-
+# Without the decorator, async def plus yield produces an ASYNC GENERATOR, 
+# not the ASYNC CONTEXT MANAGER that FastAPI expects.
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
 	"""Lifespan context manager for FastAPI app."""
@@ -38,7 +35,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# register_exception_handlers(app)                          # Chunk 3
+register_exception_handlers(app)                          	# Chunk 3
+# adds AppError, StarletteHTTPException, and RequestValidationError into 
+# app.exception_handlers (overriding FastAPI's built-in defaults for the last two).
+
+
 
 app.include_router(health.router, prefix=API_V1_PREFIX)
 # app.include_router(admin.router, prefix=API_V1_PREFIX)    # Chunk 5
